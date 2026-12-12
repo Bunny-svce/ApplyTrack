@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { listApplications, createApplication, getApplication, updateApplication, deleteApplication, getStats } from '../controllers/applicationController.js';
+const router = Router();
+router.use(protect);
+router.get('/stats', asyncHandler(getStats));
+router.route('/').get(asyncHandler(listApplications)).post(asyncHandler(createApplication));
+router.route('/:id').get(asyncHandler(getApplication)).put(asyncHandler(updateApplication)).delete(asyncHandler(deleteApplication));
+export default router;
